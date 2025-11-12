@@ -1,14 +1,14 @@
-package org.example.socialmediafirst.model;
+package org.example.socialmediafirst.entities;
 
 import jakarta.persistence.*;
-import org.example.socialmediafirst.entities.Comment;
-import org.example.socialmediafirst.entities.Post;
-import org.example.socialmediafirst.entities.UserRating;
+import org.example.socialmediafirst.entities.Property;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@Table(name = "app_user")
 public class AppUser {
 
     @Id
@@ -27,39 +27,31 @@ public class AppUser {
 
     private boolean enabled = false;
     private String bio;
-    private String profilePicUrl;
+    @OneToMany(
+            mappedBy = "owner",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true,
+            fetch = FetchType.LAZY
+    )
+    private List<Property> properties = new ArrayList<>();
 
-    // Location for "nearby users" feature
-    private Double latitude;
-    private Double longitude;
-
-    // Relationships
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Post> posts;
-
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Comment> comments;
-
-    private int avgUserRating;
 
 
     public AppUser() {}
 
-    public AppUser(Long id, String email, String password, String username, LocalDateTime createdAt, LocalDateTime verifiedAt, LocalDateTime lastLoginAt, String bio, String profilePicUrl, Double latitude, Double longitude, List<Post> posts, List<Comment> comments, int avgUserRating) {
+    public AppUser(Long id, String email, String password, String username, String otp, LocalDateTime otpExpiry, LocalDateTime createdAt, LocalDateTime verifiedAt, LocalDateTime lastLoginAt, boolean enabled, String bio, List<Property> properties) {
         this.id = id;
         this.email = email;
         this.password = password;
         this.username = username;
+        this.otp = otp;
+        this.otpExpiry = otpExpiry;
         this.createdAt = createdAt;
         this.verifiedAt = verifiedAt;
         this.lastLoginAt = lastLoginAt;
+        this.enabled = enabled;
         this.bio = bio;
-        this.profilePicUrl = profilePicUrl;
-        this.latitude = latitude;
-        this.longitude = longitude;
-        this.posts = posts;
-        this.comments = comments;
-        this.avgUserRating = avgUserRating;
+        this.properties = properties;
     }
 
     public Long getId() {
@@ -84,6 +76,14 @@ public class AppUser {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getOtp() {
@@ -134,14 +134,6 @@ public class AppUser {
         this.enabled = enabled;
     }
 
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
     public String getBio() {
         return bio;
     }
@@ -150,44 +142,11 @@ public class AppUser {
         this.bio = bio;
     }
 
-    public String getProfilePicUrl() {
-        return profilePicUrl;
+    public List<Property> getProperties() {
+        return properties;
     }
 
-    public void setProfilePicUrl(String profilePicUrl) {
-        this.profilePicUrl = profilePicUrl;
+    public void setProperties(List<Property> properties) {
+        this.properties = properties;
     }
-
-    public Double getLatitude() {
-        return latitude;
-    }
-
-    public void setLatitude(Double latitude) {
-        this.latitude = latitude;
-    }
-
-    public Double getLongitude() {
-        return longitude;
-    }
-
-    public void setLongitude(Double longitude) {
-        this.longitude = longitude;
-    }
-
-    public List<Post> getPosts() {
-        return posts;
-    }
-
-    public void setPosts(List<Post> posts) {
-        this.posts = posts;
-    }
-
-    public List<Comment> getComments() {
-        return comments;
-    }
-
-    public void setComments(List<Comment> comments) {
-        this.comments = comments;
-    }
-
 }

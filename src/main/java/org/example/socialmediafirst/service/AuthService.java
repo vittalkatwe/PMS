@@ -1,6 +1,6 @@
 package org.example.socialmediafirst.service;
 
-import org.example.socialmediafirst.model.AppUser;
+import org.example.socialmediafirst.entities.AppUser;
 import org.example.socialmediafirst.repo.UserRepo;
 import org.example.socialmediafirst.security.JwtUtils;
 import org.springframework.beans.factory.annotation.Autowired;
